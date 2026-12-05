@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Care Reminder</title>
+<style>
+:root{--bg:#fff;--sf:#fff;--tx:#2a1d1f;--mu:#6e5c5f;--bd:#ecdcde;--pr:#c8102e;--pt:#fff;--ok:#1d7f48;--wa:#a86a10;--er:#bb3226;--eb:#fbe9e7;--wb:#fff3dc;--kb:#e3f4ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media not all{:root:not([data-theme=light]){--bg:#1a1214;--sf:#251b1d;--tx:#f5ecee;--mu:#bba8ab;--bd:#402e32;--pr:#e5484d;--pt:#fff;--ok:#58c485;--wa:#e6b050;--er:#ef7b70;--eb:#3a1f1c;--wb:#392d14;--kb:#173325;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1a1214;--sf:#251b1d;--tx:#f5ecee;--mu:#bba8ab;--bd:#402e32;--pr:#e5484d;--pt:#fff;--ok:#58c485;--wa:#e6b050;--er:#ef7b70;--eb:#3a1f1c;--wb:#392d14;--kb:#173325;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:var(--sf);border-right:1px solid var(--bd);padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.logo{font-weight:700;font-size:18px;padding:6px 10px 14px;display:flex;gap:8px;align-items:center}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--pr);display:inline-block}
+.nav{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--mu)}
+.nav:hover{background:var(--bg)}.nav.on{background:var(--pr);color:var(--pt);font-weight:600}
+.nav b{min-width:20px;text-align:center}.cnt{margin-left:auto;background:var(--er);color:#fff;border-radius:99px;padding:0 7px;font-size:12px}
+main{min-width:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:3px solid var(--pr);display:flex;gap:12px;align-items:center;padding:10px 24px}
+.top h1{font-size:19px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:none}
+.ib{border:1px solid var(--bd);background:var(--sf);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:38px}
+.bell{position:relative}
+.wrap{padding:24px;max-width:1500px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:16px;min-width:0}
+.stat small{color:var(--mu)}.stat div{font-size:30px;font-weight:700;line-height:1.2}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+h2{font-size:16px;margin:0 0 12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.tools input[type=search]{flex:1 1 200px;min-width:0}
+input,select{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;min-height:38px;max-width:100%}
+.btn{background:var(--pr);color:var(--pt);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;min-height:38px;font-weight:600}
+.btn.s{background:var(--sf);color:var(--tx);border:1px solid var(--bd);font-weight:500}.btn.d{background:var(--er);color:#fff}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{color:var(--mu);font-weight:600;font-size:13px;white-space:nowrap}th.so{cursor:pointer}
+.bd{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.High,.Overdue{background:var(--eb);color:var(--er)}.Medium,.Pending{background:var(--wb);color:var(--wa)}.Low,.Completed{background:var(--kb);color:var(--ok)}.No{background:var(--bg);color:var(--mu)}
+.act{display:flex;gap:6px;flex-wrap:wrap}.act .btn{padding:4px 10px;min-height:32px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}.row>div{flex:1;min-width:0}.row small{color:var(--mu);display:block}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);width:min(440px,calc(100% - 24px));padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+label{display:block;margin:8px 0;font-size:13px;color:var(--mu)}label input,label select{display:block;width:100%;margin-top:3px;color:var(--tx)}
+svg{width:100%;height:auto;display:block}
+.mu{color:var(--mu)}.note{background:var(--wb);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}
+.ft{text-align:center;color:var(--mu);font-size:13px;padding:4px 12px 20px}
+.bn{display:none}
+@media(max-width:1199px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media(max-width:1023px){.app{grid-template-columns:1fr}
+aside{position:fixed;z-index:20;left:0;top:0;width:260px;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.3)}
+aside.open{transform:none}.menu{display:inline-block}.top{padding:10px 14px}.wrap{padding:16px}}
+@media(max-width:699px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}.wrap{padding:12px}.ft{margin-bottom:76px}
+.bn{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--sf);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.bn button{flex:1;border:0;background:none;padding:6px 2px;color:var(--mu);font-size:12px;cursor:pointer;min-height:44px}.bn button.on{color:var(--pr);font-weight:700}
+.rt thead{display:none}.rt tr{display:block;border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-bottom:10px;background:var(--sf)}
+.rt td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 0;text-align:right}.rt td::before{content:attr(data-l);color:var(--mu);text-align:left}
+}
+</style></head>
+<body>
+<div class="app">
+<aside id="sb" aria-label="Main navigation"><div class="logo"><svg viewBox="0 0 32 32" style="width:32px;height:32px;flex:none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--pr)"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/><circle cx="25" cy="7" r="4" fill="#fff" stroke="var(--pr)" stroke-width="2"/></svg>Care Reminder</div><div id="nav"></div></aside>
+<main>
+<header class="top"><button class="ib menu" onclick="sb.classList.toggle('open')" aria-label="Toggle menu">☰</button><h1 id="ttl"></h1>
+<input type="search" id="gs" placeholder="Search patients…" aria-label="Search patients" style="width:min(260px,30%)" oninput="U.q=this.value;U.page=1;go('patients')">
+<button class="ib bell" onclick="go('notifications')" aria-label="Notifications">🔔 <span class="cnt" id="bc"></span></button>
+<button class="ib" onclick="go('settings')" id="usr"></button></header>
+<div class="wrap" id="v"></div>
+<footer class="ft">Programmed by Malik Samir</footer>
+</main></div>
+<nav class="bn" id="bn" aria-label="Quick navigation"></nav>
+<dialog id="dg"></dialog>
+<script>
+const NOW=()=>Date.now(),H=36e5;
+const VIEWS=[['dashboard','Dashboard','▦'],['patients','Patients','☺'],['schedule','Schedule','▤'],['meds','Medications','✚'],['vitals','BP & glucose','♡'],['falls','Fall risk','⚠'],['notifications','Notifications','🔔'],['settings','Settings','⚙']];
+let S,U={view:'dashboard',q:'',sk:'name',sd:1,ff:'',fs:'',page:1,vp:null};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fmt=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const loc=t=>{const d=new Date(t);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+let uid=()=>Math.random().toString(36).slice(2,8);
+function seed(){const n=NOW(),t=(h,k,ti,d)=>({id:uid(),kind:k,title:ti,due:n+h*H,done:!!d});
+const v=(a,b,g,i)=>({t:n-i*6*H,sys:a,dia:b,glu:g});
+return{user:{name:'Nurse Amal',role:'Charge nurse'},theme:'auto',notified:{},patients:[
+{id:uid(),name:'Layla Haddad',pid:'P-1001',room:'101',ward:'Medical',fall:'High',tasks:[t(-1,'Medication','Insulin 8 units'),t(1,'Vitals','Check BP and glucose'),t(3,'Mobility','Assisted walk')],vitals:[v(150,92,210,5),v(144,90,188,4),v(138,86,172,3),v(142,88,160,2),v(135,84,148,1)]},
+{id:uid(),name:'Omar Nasser',pid:'P-1002',room:'104',ward:'Surgical',fall:'Medium',tasks:[t(0.5,'Medication','Antibiotic IV'),t(-5,'Vitals','Temperature check',1)],vitals:[v(122,78,110,3),v(126,80,118,2),v(118,76,104,1)]},
+{id:uid(),name:'Rana Khalil',pid:'P-1003',room:'210',ward:'Geriatrics',fall:'High',tasks:[t(2,'Mobility','Bed alarm check'),t(4,'Medication','Amlodipine 5 mg')],vitals:[v(160,98,130,3),v(155,95,126,2),v(148,92,122,1)]},
+{id:uid(),name:'Yusuf Saleh',pid:'P-1004',room:'212',ward:'Geriatrics',fall:'Low',tasks:[t(-3,'Wound care','Dressing change',1)],vitals:[v(118,74,96,1)]},
+{id:uid(),name:'Nour Abbas',pid:'P-1005',room:'305',ward:'Maternity',fall:'Low',tasks:[t(6,'Vitals','Routine observations')],vitals:[v(112,70,92,1)]}]}}
+function load(){try{const r=localStorage.getItem('cr_v1');if(r){S=JSON.parse(r);return}}catch(e){}S=seed()}
+function save(){try{localStorage.setItem('cr_v1',JSON.stringify(S))}catch(e){}}
+const st=p=>{const o=p.tasks.some(x=>!x.done&&x.due<NOW());const pe=p.tasks.some(x=>!x.done);return o?'Overdue':pe?'Pending':p.tasks.length?'Completed':'No tasks'};
+const nr=p=>{const a=p.tasks.filter(x=>!x.done).map(x=>x.due);return a.length?Math.min(...a):null};
+const bdg=(c,t)=>`<span class="bd ${c.split(' ')[0]}">${esc(t||c)}</span>`;
+const all=()=>S.patients.flatMap(p=>p.tasks.map(t=>({...t,p})));
+const stats=()=>{const a=all(),n=NOW();return{tot:S.patients.length,pen:a.filter(x=>!x.done&&x.due>=n).length,done:a.filter(x=>x.done).length,ov:a.filter(x=>!x.done&&x.due<n).length,hi:S.patients.filter(p=>p.fall==='High').length}};
+function go(v){U.view=v;sb.classList.remove('open');render()}
+function render(){const s=stats();
+$('nav').innerHTML=VIEWS.map(([k,l,i])=>`<button class="nav ${U.view===k?'on':''}" onclick="go('${k}')"><b aria-hidden="true">${i}</b>${l}${k==='notifications'&&s.ov+s.hi?`<span class="cnt">${s.ov+s.hi}</span>`:''}</button>`).join('');
+const bn=[['dashboard','Home'],['patients','Patients'],['schedule','Schedule'],['notifications','Alerts']];
+$('bn').innerHTML=bn.map(([k,l])=>`<button class="${U.view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')+`<button onclick="sb.classList.toggle('open')">More</button>`;
+$('ttl').textContent=VIEWS.find(x=>x[0]===U.view)[1];$('bc').textContent=s.ov+s.hi||'';$('bc').style.display=s.ov+s.hi?'':'none';
+$('usr').textContent=S.user.name;
+$('gs').style.display=U.view==='patients'?'':'none';
+$('v').innerHTML=({dashboard,patients,schedule,meds,vitals,falls,notifications,settings})[U.view]();
+const gs=$('gs');if(document.activeElement!==gs)gs.value=U.q;
+if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=S.theme}
+function taskRow(x,showP=true){const od=!x.done&&x.due<NOW();return`<div class="row"><input type="checkbox" ${x.done?'checked':''} onchange="tog('${x.p.id}','${x.id}')" aria-label="Mark done"><div><b>${esc(x.title)}</b><small>${showP?esc(x.p.name)+' · Room '+esc(x.p.room)+' · ':''}${esc(x.kind)} · ${fmt(x.due)}</small></div>${x.done?bdg('Completed'):od?bdg('Overdue'):bdg('Pending')}</div>`}
+function tog(pid,tid){const t=S.patients.find(p=>p.id===pid).tasks.find(x=>x.id===tid);t.done=!t.done;save();render()}
+function dashboard(){const s=stats(),up=all().filter(x=>!x.done).sort((a,b)=>a.due-b.due).slice(0,7);
+const C=(l,v,c)=>`<div class="card stat"><small>${l}</small><div style="color:${c}">${v}</div></div>`;
+return`<div class="cards">${C('Total patients',s.tot,'var(--tx)')}${C('Pending tasks',s.pen,'var(--wa)')}${C('Completed tasks',s.done,'var(--ok)')}${C('Overdue tasks',s.ov,'var(--er)')}${C('High fall-risk patients',s.hi,'var(--er)')}</div>
+<div class="grid2"><div class="card"><h2>Patients needing attention</h2>${tbl(S.patients.filter(p=>st(p)==='Overdue'||p.fall==='High').slice(0,6),false)||'<p class="mu">No patients need attention.</p>'}</div>
+<div class="card"><h2>Upcoming nursing reminders</h2>${up.map(x=>taskRow({...x})).join('')||'<p class="mu">No upcoming reminders.</p>'}</div></div>`}
+function tbl(list,act){if(!list.length)return'';return`<div class="tw"><table class="rt"><thead><tr><th>Patient</th><th>ID</th><th>Room</th><th>Ward</th><th>Tasks</th><th>Next reminder</th><th>Fall risk</th><th>Status</th>${act?'<th>Actions</th>':''}</tr></thead><tbody>${list.map(p=>{const n=nr(p),s=st(p);return`<tr><td data-l="Patient"><b>${esc(p.name)}</b></td><td data-l="ID">${esc(p.pid)}</td><td data-l="Room">${esc(p.room)}</td><td data-l="Ward">${esc(p.ward)}</td><td data-l="Tasks">${p.tasks.filter(x=>!x.done).length} open / ${p.tasks.length}</td><td data-l="Next reminder">${n?fmt(n):'—'}</td><td data-l="Fall risk">${bdg(p.fall)}</td><td data-l="Status">${bdg(s.split(' ')[0],s)}</td>${act?`<td data-l="Actions"><div class="act"><button class="btn s" onclick="pDlg('${p.id}')">Edit</button><button class="btn s" onclick="tDlg('${p.id}')">+ Task</button><button class="btn d" onclick="delDlg('${p.id}')">Delete</button></div></td>`:''}</tr>`}).join('')}</tbody></table></div>`}
+function patients(){const q=U.q.toLowerCase();let l=S.patients.filter(p=>(!q||[p.name,p.pid,p.room,p.ward].join(' ').toLowerCase().includes(q))&&(!U.ff||p.fall===U.ff)&&(!U.fs||st(p).split(' ')[0]===U.fs));
+const key={name:p=>p.name,pid:p=>p.pid,room:p=>p.room,ward:p=>p.ward,fall:p=>({Low:0,Medium:1,High:2})[p.fall],next:p=>nr(p)||9e15,status:p=>st(p)}[U.sk];
+l.sort((a,b)=>(key(a)>key(b)?1:key(a)<key(b)?-1:0)*U.sd);
+const per=8,pages=Math.max(1,Math.ceil(l.length/per));U.page=Math.min(U.page,pages);const pg=l.slice((U.page-1)*per,U.page*per);
+const o=(v,cur,a)=>a.map(x=>`<option ${cur===x?'selected':''}>${x}</option>`).join('');
+return`<div class="card"><div class="tools"><select aria-label="Sort by" onchange="U.sk=this.value;render()">${[['name','Sort: name'],['pid','Sort: ID'],['room','Sort: room'],['ward','Sort: ward'],['fall','Sort: fall risk'],['next','Sort: next reminder'],['status','Sort: status']].map(([k,t])=>`<option value="${k}" ${U.sk===k?'selected':''}>${t}</option>`).join('')}</select>
+<button class="btn s" onclick="U.sd*=-1;render()">${U.sd>0?'Ascending ↑':'Descending ↓'}</button>
+<select aria-label="Filter fall risk" onchange="U.ff=this.value;U.page=1;render()"><option value="">All fall risk</option>${['High','Medium','Low'].map(x=>`<option ${U.ff===x?'selected':''}>${x}</option>`).join('')}</select>
+<select aria-label="Filter status" onchange="U.fs=this.value;U.page=1;render()"><option value="">All statuses</option>${['Overdue','Pending','Completed','No'].map(x=>`<option value="${x}" ${U.fs===x?'selected':''}>${x==='No'?'No tasks':x}</option>`).join('')}</select>
+<button class="btn" onclick="pDlg()">+ Add patient</button></div>
+${tbl(pg,true)||'<p class="mu">No patients match. Clear the search or filters, or add a patient.</p>'}
+<div class="pg"><span class="mu">${l.length} patients · page ${U.page} of ${pages}</span><button class="btn s" ${U.page<2?'disabled':''} onclick="U.page--;render()">Previous</button><button class="btn s" ${U.page>=pages?'disabled':''} onclick="U.page++;render()">Next</button></div></div>`}
+function pDlg(id){const p=S.patients.find(x=>x.id===id)||{name:'',pid:'P-'+(1001+S.patients.length),room:'',ward:'',fall:'Low'};
+$('dg').innerHTML=`<form onsubmit="event.preventDefault();pSave('${id||''}',this)"><h2>${id?'Edit patient':'Add patient'}</h2><label>Name<input name="name" required value="${esc(p.name)}"></label><label>Patient ID<input name="pid" required value="${esc(p.pid)}"></label><label>Room number<input name="room" required value="${esc(p.room)}"></label><label>Ward<input name="ward" required value="${esc(p.ward)}"></label><label>Fall risk<select name="fall">${['Low','Medium','High'].map(x=>`<option ${p.fall===x?'selected':''}>${x}</option>`).join('')}</select></label><div class="act" style="margin-top:14px"><button class="btn">Save patient</button><button type="button" class="btn s" onclick="dg.close()">Cancel</button></div></form>`;dg.showModal()}
+function pSave(id,f){const d=Object.fromEntries(new FormData(f));if(id)Object.assign(S.patients.find(x=>x.id===id),d);else S.patients.push({id:uid(),...d,tasks:[],vitals:[]});save();dg.close();render()}
+function delDlg(id){const p=S.patients.find(x=>x.id===id);$('dg').innerHTML=`<h2>Delete ${esc(p.name)}?</h2><p>This removes the patient, their tasks and readings from this device.</p><div class="act"><button class="btn d" onclick="S.patients=S.patients.filter(x=>x.id!=='${id}');save();dg.close();render()">Delete patient</button><button class="btn s" onclick="dg.close()">Cancel</button></div>`;dg.showModal()}
+function tDlg(pid){const opt=S.patients.map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${esc(p.name)}</option>`).join('');
+$('dg').innerHTML=`<form onsubmit="event.preventDefault();tSave(this)"><h2>Add nursing task</h2><label>Patient<select name="pid">${opt}</select></label><label>Type<select name="kind">${['Medication','Vitals','Mobility','Wound care','Other'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Task<input name="title" required></label><label>Due<input type="datetime-local" name="due" required value="${loc(NOW()+H)}"></label><div class="act" style="margin-top:14px"><button class="btn">Save task</button><button type="button" class="btn s" onclick="dg.close()">Cancel</button></div></form>`;dg.showModal()}
+function tSave(f){const d=Object.fromEntries(new FormData(f));S.patients.find(p=>p.id===d.pid).tasks.push({id:uid(),kind:d.kind,title:d.title,due:new Date(d.due).getTime(),done:false});save();dg.close();render()}
+function schedule(){const a=all().sort((a,b)=>a.due-b.due),g={};a.forEach(x=>{const k=new Date(x.due).toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});(g[k]=g[k]||[]).push(x)});
+return`<div class="tools"><button class="btn" onclick="tDlg()">+ Add task</button></div><div class="grid3">${Object.entries(g).map(([k,v])=>`<div class="card"><h2>${k}</h2>${v.map(x=>taskRow(x)).join('')}</div>`).join('')||'<p class="mu">No tasks scheduled. Add a task to start the day plan.</p>'}</div>`}
+function meds(){const m=all().filter(x=>x.kind==='Medication').sort((a,b)=>a.due-b.due),n=NOW();
+const c=(l,v)=>`<div class="card stat"><small>${l}</small><div>${v}</div></div>`;
+return`<div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">${c('Given',m.filter(x=>x.done).length)}${c('Due',m.filter(x=>!x.done&&x.due>=n).length)}${c('Overdue',m.filter(x=>!x.done&&x.due<n).length)}</div><div class="card"><h2>Medication schedule</h2>${m.map(x=>taskRow(x)).join('')||'<p class="mu">No medication tasks yet.</p>'}</div>`}
+function chart(p,key,lo,hi,unit,key2){const d=p.vitals.slice(-12);if(d.length<2)return'<p class="mu">Add at least two readings to see a trend.</p>';
+const W=520,Hh=200,all=d.flatMap(x=>key2?[x[key],x[key2]]:[x[key]]),mn=Math.min(...all,lo)-10,mx=Math.max(...all,hi)+10,X=i=>30+i*(W-45)/(d.length-1),Y=v=>Hh-25-(v-mn)/(mx-mn)*(Hh-45);
+const pl=k=>d.map((x,i)=>X(i)+','+Y(x[k])).join(' ');
+return`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${unit} trend"><line x1="30" x2="${W-10}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="var(--er)" stroke-dasharray="4"/><text x="32" y="${Y(hi)-4}" font-size="11" fill="var(--er)">limit ${hi}</text><polyline fill="none" stroke="var(--pr)" stroke-width="2.5" points="${pl(key)}"/>${key2?`<polyline fill="none" stroke="var(--wa)" stroke-width="2.5" points="${pl(key2)}"/>`:''}${d.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[key])}" r="3.5" fill="var(--pr)"/>`).join('')}<text x="30" y="${Hh-6}" font-size="11" fill="var(--mu)">${fmt(d[0].t)}</text><text x="${W-10}" y="${Hh-6}" font-size="11" text-anchor="end" fill="var(--mu)">${fmt(d[d.length-1].t)}</text><text x="2" y="14" font-size="11" fill="var(--mu)">${unit}</text></svg>`}
+function vitals(){if(!S.patients.length)return'<p class="mu">Add a patient to record readings.</p>';const p=S.patients.find(x=>x.id===U.vp)||S.patients[0];U.vp=p.id;
+const fl=x=>(x.sys>=140||x.dia>=90?bdg('High','High BP')+' ':'')+(x.glu>180?bdg('High','High glucose'):x.glu<70?bdg('High','Low glucose'):'');
+return`<div class="tools"><select aria-label="Patient" onchange="U.vp=this.value;render()">${S.patients.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)} (Room ${esc(x.room)})</option>`).join('')}</select></div>
+<div class="grid3"><div class="card"><h2>Blood pressure (mmHg) <span class="mu">systolic / diastolic</span></h2>${chart(p,'sys',140,140,'mmHg','dia')}</div><div class="card"><h2>Glucose (mg/dL)</h2>${chart(p,'glu',70,180,'mg/dL')}</div></div>
+<div class="grid2" style="margin-top:16px"><div class="card"><h2>Recent readings</h2><div class="tw"><table><thead><tr><th>Time</th><th>BP</th><th>Glucose</th><th>Flags</th></tr></thead><tbody>${p.vitals.slice().reverse().slice(0,8).map(x=>`<tr><td>${fmt(x.t)}</td><td>${x.sys}/${x.dia}</td><td>${x.glu}</td><td>${fl(x)}</td></tr>`).join('')}</tbody></table></div></div>
+<div class="card"><h2>Record reading</h2><form onsubmit="event.preventDefault();vSave(this)"><label>Systolic<input name="sys" type="number" required min="50" max="260"></label><label>Diastolic<input name="dia" type="number" required min="30" max="160"></label><label>Glucose<input name="glu" type="number" required min="20" max="700"></label><button class="btn" style="margin-top:8px">Save reading</button></form></div></div>`}
+function vSave(f){const d=Object.fromEntries(new FormData(f));S.patients.find(p=>p.id===U.vp).vitals.push({t:NOW(),sys:+d.sys,dia:+d.dia,glu:+d.glu});save();render()}
+function falls(){const c=l=>S.patients.filter(p=>p.fall===l).length,mx=Math.max(1,c('High'),c('Medium'),c('Low'));
+const list=S.patients.filter(p=>p.fall!=='Low').sort((a,b)=>(b.fall==='High')-(a.fall==='High'));
+return`<div class="grid2"><div class="card"><h2>Patients at risk</h2>${list.map(p=>`<div class="row"><div><b>${esc(p.name)}</b><small>Room ${esc(p.room)} · ${esc(p.ward)}</small></div>${bdg(p.fall)}<button class="btn s" onclick="pDlg('${p.id}')">Edit risk</button></div>`).join('')||'<p class="mu">No medium or high fall-risk patients.</p>'}</div>
+<div class="card"><h2>Risk distribution</h2>${['High','Medium','Low'].map(l=>`<div class="row"><span style="width:70px">${l}</span><div style="background:var(--bg);border-radius:6px"><div style="height:18px;border-radius:6px;background:${l==='High'?'var(--er)':l==='Medium'?'var(--wa)':'var(--ok)'};width:${c(l)/mx*100}%"></div></div><b>${c(l)}</b></div>`).join('')}</div></div>`}
+function notifications(){const n=NOW(),a=all().sort((x,y)=>x.due-y.due),g=(t,l,e)=>`<div class="card"><h2>${t} (${l.length})</h2>${l.map(x=>taskRow(x)).join('')||`<p class="mu">${e}</p>`}</div>`;
+const hi=S.patients.filter(p=>p.fall==='High');
+return`<div class="grid3">${g('Overdue',a.filter(x=>!x.done&&x.due<n),'Nothing overdue.')}${g('Upcoming (next 4 hours)',a.filter(x=>!x.done&&x.due>=n&&x.due<n+4*H),'Nothing due soon.')}${g('Pending later',a.filter(x=>!x.done&&x.due>=n+4*H),'No later tasks.')}${g('Completed',a.filter(x=>x.done),'No completed tasks yet.')}
+<div class="card"><h2>High fall-risk alerts (${hi.length})</h2>${hi.map(p=>`<div class="row"><div><b>${esc(p.name)}</b><small>Room ${esc(p.room)} · ${esc(p.ward)}</small></div>${bdg('High')}</div>`).join('')||'<p class="mu">No high-risk patients.</p>'}</div></div>`}
+function settings(){const perm='Notification'in window?Notification.permission:'unsupported';
+return`<div class="grid3"><div class="card"><h2>Profile</h2><form onsubmit="event.preventDefault();const d=new FormData(this);S.user={name:d.get('n'),role:d.get('r')};save();render()"><label>Name<input name="n" value="${esc(S.user.name)}" required></label><label>Role<input name="r" value="${esc(S.user.role)}"></label><button class="btn" style="margin-top:8px">Save profile</button></form>
+<label style="margin-top:14px">Theme<select onchange="S.theme=this.value;save();render()">${[['auto','Default (white)'],['light','Light'],['dark','Dark']].map(([k,t])=>`<option value="${k}" ${S.theme===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
+<div class="card"><h2>Notifications</h2><p>Browser permission: <b>${perm}</b></p><button class="btn" onclick="askN()">Enable desktop notifications</button>
+<div class="note"><b>What to expect.</b> Alerts appear only while Care Reminder is open in a browser tab or an installed app that is still running. They need your permission. Alerts that fire when the app is fully closed need a native Android/iOS app or a server that sends push messages. iPhones support web push only after the app is added to the Home Screen. Do not rely on this version as the only safeguard for time-critical care.</div></div>
+<div class="card"><h2>Data storage</h2><div class="note">Patients, tasks and readings are saved in this browser on this device. They persist after a restart but do <b>not</b> sync between devices. Syncing needs a shared backend with sign-in. Clearing browser data erases them.</div><button class="btn d" onclick="if(!window.__c){window.__c=1;this.textContent='Tap again to reset demo data';return}S=seed();save();render()">Reset to demo data</button></div></div>`}
+async function askN(){try{if(!('Notification'in window)){alert2('This browser does not support notifications.');return}await Notification.requestPermission()}catch(e){}render()}
+function alert2(m){$('dg').innerHTML=`<p>${m}</p><button class="btn" onclick="dg.close()">Close</button>`;dg.showModal()}
+function tick(){if(!('Notification'in window)||Notification.permission!=='granted')return;const n=NOW();all().forEach(x=>{if(x.done)return;const k=x.id+(x.due<n?'o':'d');if(S.notified[k])return;if(x.due<n||x.due-n<15*6e4){S.notified[k]=1;try{new Notification(x.due<n?'Overdue: '+x.title:'Due soon: '+x.title,{body:x.p.name+' · Room '+x.p.room})}catch(e){}save()}})}
+load();render();setInterval(()=>{if(['dashboard','schedule','meds','notifications'].includes(U.view)&&!dg.open)render();tick()},30000);tick();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sb.classList.remove('open')});
+</script></body></html>
